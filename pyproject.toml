@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dev-migration-lint"
+version = "0.1.0"
+description = "SQL migration safety linter."
+readme = "README.md"
+keywords = ["python", "sql", "migrations", "linting", "database", "developer-tools", "ddl"]
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Mohamed Ali" }]
+dependencies = [
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3",
+  "pytest-asyncio>=0.24",
+  "ruff>=0.7",
+]
+
+[project.scripts]
+dev-migration-lint = "dev_migration_lint.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dev_migration_lint"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
